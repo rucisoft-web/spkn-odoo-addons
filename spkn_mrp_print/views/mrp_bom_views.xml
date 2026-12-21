@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.bom.form.spkn</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='operation_id']" position="after">
+                <field name="spkn_fixed_qty" optional="show"/>
+                <field name="spkn_allowance_pct" optional="show" readonly="spkn_fixed_qty"/>
+            </xpath>
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="spkn_title_id" invisible="not spkn_title_id"/>
+                <field name="spkn_estimate_ref" invisible="not spkn_estimate_ref"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

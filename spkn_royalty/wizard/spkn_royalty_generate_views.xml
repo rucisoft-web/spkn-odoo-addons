@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_royalty_generate_view_form" model="ir.ui.view">
+        <field name="name">spkn.royalty.generate.form</field>
+        <field name="model">spkn.royalty.generate</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_generate" type="object" string="Hitung" class="btn-primary"/>
+                    <button special="cancel" string="Batal"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_spkn_royalty_generate" model="ir.actions.act_window">
+        <field name="name">Hitung Royalti Periode</field>
+        <field name="res_model">spkn.royalty.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_spkn_royalty_generate" name="Hitung Royalti Periode" parent="menu_spkn_royalty"
+              action="action_spkn_royalty_generate" sequence="20" groups="spkn_book_title.group_spkn_manager"/>
+</odoo>

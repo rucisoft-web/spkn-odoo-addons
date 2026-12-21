@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_spkn" model="ir.module.category">
+        <field name="name">SPKN Penerbitan &amp; Cetak</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="group_spkn_user" model="res.groups">
+        <field name="name">Pengguna</field>
+        <field name="category_id" ref="module_category_spkn"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_spkn_manager" model="res.groups">
+        <field name="name">Manajer</field>
+        <field name="category_id" ref="module_category_spkn"/>
+        <field name="implied_ids" eval="[(4, ref('group_spkn_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="spkn_book_title_company_rule" model="ir.rule">
+        <field name="name">Judul buku: multi perusahaan</field>
+        <field name="model_id" ref="model_spkn_book_title"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

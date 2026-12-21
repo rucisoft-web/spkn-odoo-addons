@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_shopfloor_finish_view_form" model="ir.ui.view">
+        <field name="name">spkn.shopfloor.finish.form</field>
+        <field name="model">spkn.shopfloor.finish</field>
+        <field name="arch" type="xml">
+            <form string="Catat Hasil Operasi">
+                <group>
+                    <field name="workorder_id"/>
+                    <field name="qty_expected"/>
+                    <field name="qty_good" class="fs-3"/>
+                    <field name="qty_rejected" class="fs-3"/>
+                    <field name="reject_reason" required="qty_rejected &gt; 0"/>
+                    <field name="close_operation"/>
+                    <field name="product_uom_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Simpan" class="btn-primary btn-lg"/>
+                    <button special="cancel" string="Batal" class="btn-secondary btn-lg"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_spkn_shopfloor_finish" model="ir.actions.act_window">
+        <field name="name">Catat Hasil Operasi</field>
+        <field name="res_model">spkn.shopfloor.finish</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

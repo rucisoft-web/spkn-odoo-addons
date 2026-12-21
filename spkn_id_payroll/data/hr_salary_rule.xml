@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_basic" model="hr.salary.rule">
+        <field name="name">Gaji Pokok</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">1</field>
+        <field name="category_id" ref="cat_basic"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = contract.wage</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_tunj" model="hr.salary.rule">
+        <field name="name">Tunjangan Tetap</field>
+        <field name="code">TUNJ</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="cat_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.TUNJ and inputs.TUNJ.amount or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="input_ids" eval="[(0, 0, {'name': 'Tunjangan tetap', 'code': 'TUNJ'})]"/>
+    </record>
+    <record id="rule_lembur" model="hr.salary.rule">
+        <field name="name">Lembur</field>
+        <field name="code">LEMBUR</field>
+        <field name="sequence">11</field>
+        <field name="category_id" ref="cat_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.LEMBUR and inputs.LEMBUR.amount or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="input_ids" eval="[(0, 0, {'name': 'Uang lembur', 'code': 'LEMBUR'})]"/>
+    </record>
+    <record id="rule_tunjlain" model="hr.salary.rule">
+        <field name="name">Tunjangan Tidak Tetap</field>
+        <field name="code">TUNJLAIN</field>
+        <field name="sequence">12</field>
+        <field name="category_id" ref="cat_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.TUNJLAIN and inputs.TUNJLAIN.amount or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="input_ids" eval="[(0, 0, {'name': 'Tunjangan tidak tetap / insentif', 'code': 'TUNJLAIN'})]"/>
+    </record>
+    <record id="rule_thr" model="hr.salary.rule">
+        <field name="name">THR / Bonus</field>
+        <field name="code">THR</field>
+        <field name="sequence">13</field>
+        <field name="category_id" ref="cat_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.THR and inputs.THR.amount or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="input_ids" eval="[(0, 0, {'name': 'THR atau bonus', 'code': 'THR'})]"/>
+    </record>
+    <record id="rule_gross" model="hr.salary.rule">
+        <field name="name">Penghasilan Bruto</field>
+        <field name="code">GROSS</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="cat_gross"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_upah_bpjs" model="hr.salary.rule">
+        <field name="name">Upah Dasar BPJS</field>
+        <field name="code">UPAH_BPJS</field>
+        <field name="sequence">21</field>
+        <field name="category_id" ref="cat_info"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = BASIC + TUNJ</field>
+        <field name="appears_on_payslip" eval="False"/>
+    </record>
+    <record id="rule_bpjskes_c" model="hr.salary.rule">
+        <field name="name">BPJS Kesehatan (Perusahaan 4%)</field>
+        <field name="code">BPJSKES_C</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="cat_comp_tax"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_kes_enrolled and round(payslip.spkn_bpjs_base(UPAH_BPJS, 'kes') * 0.04) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_jkk_c" model="hr.salary.rule">
+        <field name="name">JKK (Perusahaan)</field>
+        <field name="code">JKK_C</field>
+        <field name="sequence">31</field>
+        <field name="category_id" ref="cat_comp_tax"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_tk_enrolled and round(UPAH_BPJS * payslip.spkn_jkk_rate() / 100.0) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_jkm_c" model="hr.salary.rule">
+        <field name="name">JKM (Perusahaan 0,3%)</field>
+        <field name="code">JKM_C</field>
+        <field name="sequence">32</field>
+        <field name="category_id" ref="cat_comp_tax"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_tk_enrolled and round(UPAH_BPJS * 0.003) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_jht_c" model="hr.salary.rule">
+        <field name="name">JHT (Perusahaan 3,7%)</field>
+        <field name="code">JHT_C</field>
+        <field name="sequence">33</field>
+        <field name="category_id" ref="cat_comp"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_tk_enrolled and round(UPAH_BPJS * 0.037) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_jp_c" model="hr.salary.rule">
+        <field name="name">JP (Perusahaan 2%)</field>
+        <field name="code">JP_C</field>
+        <field name="sequence">34</field>
+        <field name="category_id" ref="cat_comp"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_jp_enrolled and round(payslip.spkn_bpjs_base(UPAH_BPJS, 'jp') * 0.02) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_bpjskes_e" model="hr.salary.rule">
+        <field name="name">BPJS Kesehatan (Karyawan 1%)</field>
+        <field name="code">BPJSKES_E</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="cat_ded"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_kes_enrolled and -round(payslip.spkn_bpjs_base(UPAH_BPJS, 'kes') * 0.01) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_jht_e" model="hr.salary.rule">
+        <field name="name">JHT (Karyawan 2%)</field>
+        <field name="code">JHT_E</field>
+        <field name="sequence">41</field>
+        <field name="category_id" ref="cat_ded"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_tk_enrolled and -round(UPAH_BPJS * 0.02) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_jp_e" model="hr.salary.rule">
+        <field name="name">JP (Karyawan 1%)</field>
+        <field name="code">JP_E</field>
+        <field name="sequence">42</field>
+        <field name="category_id" ref="cat_ded"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.spkn_bpjs_jp_enrolled and -round(payslip.spkn_bpjs_base(UPAH_BPJS, 'jp') * 0.01) or 0.0</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_bruto_pph" model="hr.salary.rule">
+        <field name="name">Bruto untuk PPh 21</field>
+        <field name="code">BRUTO_PPH</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="cat_info"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = GROSS + categories.COMP_TAX</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_iuran_pensiun" model="hr.salary.rule">
+        <field name="name">Iuran JHT + JP Karyawan</field>
+        <field name="code">IURAN_PENSIUN</field>
+        <field name="sequence">51</field>
+        <field name="category_id" ref="cat_info"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -(JHT_E + JP_E)</field>
+        <field name="appears_on_payslip" eval="False"/>
+    </record>
+    <record id="rule_pph21" model="hr.salary.rule">
+        <field name="name">PPh 21</field>
+        <field name="code">PPH21</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="cat_ded"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payslip.spkn_pph21(BRUTO_PPH, IURAN_PENSIUN)</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <record id="rule_potlain" model="hr.salary.rule">
+        <field name="name">Potongan Lain</field>
+        <field name="code">POTLAIN</field>
+        <field name="sequence">70</field>
+        <field name="category_id" ref="cat_ded"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -(inputs.POTLAIN and inputs.POTLAIN.amount or 0.0)</field>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="input_ids" eval="[(0, 0, {'name': 'Potongan lain (kasbon, dll.)', 'code': 'POTLAIN'})]"/>
+    </record>
+    <record id="rule_net" model="hr.salary.rule">
+        <field name="name">Gaji Bersih</field>
+        <field name="code">NET</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_net"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = GROSS + categories.DED</field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+</odoo>

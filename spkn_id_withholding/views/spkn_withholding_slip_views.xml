@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_withholding_slip_view_list" model="ir.ui.view">
+        <field name="name">spkn.withholding.slip.list</field>
+        <field name="model">spkn.withholding.slip</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="direction" optional="show"/>
+                <field name="partner_id"/>
+                <field name="wht_type"/>
+                <field name="tax_object_code" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="base_amount" sum="Total"/>
+                <field name="rate" optional="show"/>
+                <field name="amount" sum="Total"/>
+                <field name="move_id" optional="show"/>
+                <field name="external_number" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'exported'" decoration-info="state == 'posted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="spkn_withholding_slip_view_form" model="ir.ui.view">
+        <field name="name">spkn.withholding.slip.form</field>
+        <field name="model">spkn.withholding.slip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Finalkan" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state not in ('draft', 'posted')"/>
+                    <button name="action_draft" type="object" string="Kembali ke Draf" invisible="state not in ('cancel', 'exported')"
+                            groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted,exported"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Pihak">
+                            <field name="direction" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="partner_tin" readonly="state != 'draft'"/>
+                            <field name="partner_nitku" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Pajak">
+                            <field name="date" readonly="state != 'draft'"/>
+                            <label for="period_month" string="Masa Pajak"/>
+                            <div class="o_row">
+                                <field name="period_month" readonly="state != 'draft'"/> /
+                                <field name="period_year" readonly="state != 'draft'"/>
+                            </div>
+                            <field name="tax_id" readonly="state != 'draft'"/>
+                            <field name="wht_type" readonly="state != 'draft'"/>
+                            <field name="tax_object_code" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="base_amount" readonly="state != 'draft'"/>
+                            <field name="rate" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'" class="fw-bold"/>
+                        </group>
+                        <group string="Dokumen Dasar">
+                            <field name="document_type" readonly="state != 'draft'"/>
+                            <field name="document_number" readonly="state != 'draft'"/>
+                            <field name="document_date" readonly="state != 'draft'"/>
+                            <field name="move_id" readonly="state != 'draft'"/>
+                            <field name="settle_move_id" invisible="direction != 'received'"/>
+                        </group>
+                        <group string="Coretax">
+                            <field name="external_number"/>
+                            <field name="export_date"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Catatan"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="spkn_withholding_slip_view_search" model="ir.ui.view">
+        <field name="name">spkn.withholding.slip.search</field>
+        <field name="model">spkn.withholding.slip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="document_number"/>
+                <filter name="withheld" string="Kita Potong" domain="[('direction', '=', 'withheld')]"/>
+                <filter name="received" string="Dipotong Pelanggan" domain="[('direction', '=', 'received')]"/>
+                <separator/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="Final Belum Diekspor" domain="[('state', '=', 'posted')]"/>
+                <filter name="not_cancel" string="Tidak Batal" domain="[('state', '!=', 'cancel')]"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="group_period" string="Masa" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_type" string="Jenis PPh" context="{'group_by': 'wht_type'}"/>
+                    <filter name="group_object" string="Kode Objek" context="{'group_by': 'tax_object_code'}"/>
+                    <filter name="group_partner" string="Pihak" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="spkn_withholding_slip_view_pivot" model="ir.ui.view">
+        <field name="name">spkn.withholding.slip.pivot</field>
+        <field name="model">spkn.withholding.slip</field>
+        <field name="arch" type="xml">
+            <pivot string="Rekap Setoran PPh">
+                <field name="date" interval="month" type="row"/>
+                <field name="wht_type" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_spkn_withholding_slip" model="ir.actions.act_window">
+        <field name="name">Bukti Potong PPh</field>
+        <field name="res_model">spkn.withholding.slip</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_not_cancel': 1}</field>
+    </record>
+
+    <record id="action_spkn_withholding_recap" model="ir.actions.act_window">
+        <field name="name">Rekap Setoran PPh</field>
+        <field name="res_model">spkn.withholding.slip</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('direction', '=', 'withheld'), ('state', 'in', ('posted', 'exported'))]</field>
+    </record>
+
+    <menuitem id="menu_spkn_withholding" name="PPh Potong Pungut" parent="account.menu_finance" sequence="6"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_spkn_withholding_slip" name="Bukti Potong" parent="menu_spkn_withholding"
+              action="action_spkn_withholding_slip" sequence="10"/>
+    <menuitem id="menu_spkn_withholding_recap" name="Rekap Setoran" parent="menu_spkn_withholding"
+              action="action_spkn_withholding_recap" sequence="20"/>
+</odoo>

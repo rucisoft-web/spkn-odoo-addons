@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_print_estimate_view_list" model="ir.ui.view">
+        <field name="name">spkn.print.estimate.list</field>
+        <field name="model">spkn.print.estimate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="title_id"/>
+                <field name="quantity"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="cost_total" sum="Total"/>
+                <field name="price_total" sum="Total"/>
+                <field name="price_unit"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'quoted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="spkn_print_estimate_view_form" model="ir.ui.view">
+        <field name="name">spkn.print.estimate.form</field>
+        <field name="model">spkn.print.estimate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_quotation" type="object" string="Buat Penawaran"
+                            class="btn-primary" invisible="sale_order_id or state == 'cancel'"/>
+                    <button name="action_create_bom" type="object" string="Buat BoM Order"
+                            invisible="bom_id or state == 'cancel'"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state == 'cancel'"/>
+                    <button name="action_draft" type="object" string="Kembalikan ke Draf" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,quoted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="title_id"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="price_unit" class="fw-bold"/>
+                            <field name="price_total"/>
+                            <field name="cost_total"/>
+                            <field name="sale_order_id"/>
+                            <field name="bom_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Spesifikasi" name="spec">
+                            <group>
+                                <group>
+                                    <field name="width_mm"/>
+                                    <field name="height_mm"/>
+                                    <field name="page_count"/>
+                                    <field name="binding_type"/>
+                                    <field name="cover_finish"/>
+                                </group>
+                                <group>
+                                    <field name="interior_colors"/>
+                                    <field name="paper_interior_id"/>
+                                    <field name="cover_colors"/>
+                                    <field name="paper_cover_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Hasil Kalkulasi" name="result">
+                            <group>
+                                <group string="Isi">
+                                    <field name="up_interior"/>
+                                    <field name="signature_count"/>
+                                    <field name="form_count"/>
+                                    <field name="sheets_interior_net"/>
+                                    <field name="sheets_interior_spoil"/>
+                                    <field name="sheets_interior_total" class="fw-bold"/>
+                                    <field name="plates_interior"/>
+                                    <field name="impressions_interior"/>
+                                </group>
+                                <group string="Sampul">
+                                    <field name="spine_mm"/>
+                                    <field name="up_cover"/>
+                                    <field name="sheets_cover_net"/>
+                                    <field name="sheets_cover_spoil"/>
+                                    <field name="sheets_cover_total" class="fw-bold"/>
+                                    <field name="plates_cover"/>
+                                    <field name="impressions_cover"/>
+                                    <field name="machine_hours" widget="float_time"/>
+                                </group>
+                                <group string="Biaya">
+                                    <field name="cost_paper"/>
+                                    <field name="cost_plate"/>
+                                    <field name="cost_ink"/>
+                                    <field name="cost_machine"/>
+                                    <field name="cost_binding"/>
+                                    <field name="cost_finishing"/>
+                                    <field name="cost_total" class="fw-bold"/>
+                                    <field name="margin_pct"/>
+                                    <field name="price_total" class="fw-bold"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Parameter &amp; Tarif" name="params">
+                            <group>
+                                <group string="Teknis">
+                                    <field name="bleed_mm"/>
+                                    <field name="gripper_mm"/>
+                                    <field name="pages_per_signature"/>
+                                    <field name="paper_bulk"/>
+                                    <field name="spoilage_pct"/>
+                                    <field name="setup_sheets_per_form"/>
+                                    <field name="press_units"/>
+                                    <field name="press_speed"/>
+                                    <field name="setup_hours_per_form" widget="float_time"/>
+                                </group>
+                                <group string="Tarif">
+                                    <field name="workcenter_print_id"/>
+                                    <field name="workcenter_bind_id"/>
+                                    <field name="machine_rate"/>
+                                    <field name="plate_product_id"/>
+                                    <field name="plate_price"/>
+                                    <field name="ink_cost_per_1000"/>
+                                    <field name="binding_cost_per_copy"/>
+                                    <field name="finish_cost_per_sheet"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Catatan" name="note"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="spkn_print_estimate_view_search" model="ir.ui.view">
+        <field name="name">spkn.print.estimate.search</field>
+        <field name="model">spkn.print.estimate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="title_id"/>
+                <filter name="draft" string="Draf" domain="[('state', '=', 'draft')]"/>
+                <filter name="quoted" string="Penawaran Dibuat" domain="[('state', '=', 'quoted')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_spkn_print_estimate" model="ir.actions.act_window">
+        <field name="name">Kalkulasi Cetak</field>
+        <field name="res_model">spkn.print.estimate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_spkn_print_estimate" name="Kalkulasi Cetak" parent="spkn_book_title.menu_spkn_operation"
+              action="action_spkn_print_estimate" sequence="10"/>
+    <menuitem id="menu_sale_spkn_print_estimate" name="Kalkulasi Cetak" parent="sale.sale_order_menu"
+              action="action_spkn_print_estimate" sequence="5"/>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_spkn_book_title_user,spkn.book.title user,model_spkn_book_title,group_spkn_user,1,1,1,0
+access_spkn_book_title_manager,spkn.book.title manager,model_spkn_book_title,group_spkn_manager,1,1,1,1
+access_spkn_book_title_mrp,spkn.book.title mrp,model_spkn_book_title,mrp.group_mrp_user,1,0,0,0
+access_spkn_book_title_stock,spkn.book.title stock,model_spkn_book_title,stock.group_stock_user,1,0,0,0

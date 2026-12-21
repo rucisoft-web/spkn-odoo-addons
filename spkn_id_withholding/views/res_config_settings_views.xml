@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_spkn_wht" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.spkn.wht</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="PPh Potong Pungut (SPKN)" name="spkn_wht_settings">
+                    <setting id="spkn_wht_main" help="NITKU pemotong, akun PPh dibayar dimuka, dan jurnal untuk PPh dipotong pelanggan.">
+                        <div class="row"><label for="spkn_wht_nitku" class="col-lg-5"/><field name="spkn_wht_nitku"/></div>
+                        <div class="row"><label for="spkn_wht_prepaid23_account_id" class="col-lg-5"/><field name="spkn_wht_prepaid23_account_id"/></div>
+                        <div class="row"><label for="spkn_wht_prepaid42_account_id" class="col-lg-5"/><field name="spkn_wht_prepaid42_account_id"/></div>
+                        <div class="row"><label for="spkn_wht_payable21_account_id" class="col-lg-5"/><field name="spkn_wht_payable21_account_id"/></div>
+                        <div class="row"><label for="spkn_wht_payable23_account_id" class="col-lg-5"/><field name="spkn_wht_payable23_account_id"/></div>
+                        <div class="row"><label for="spkn_wht_payable42_account_id" class="col-lg-5"/><field name="spkn_wht_payable42_account_id"/></div>
+                        <div class="row"><label for="spkn_wht_journal_id" class="col-lg-5"/><field name="spkn_wht_journal_id"/></div>
+                        <button name="action_spkn_create_wht_taxes" type="object" string="Buat Pajak PPh Standar" class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
