@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_spkn_payroll" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.spkn.payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='payroll']" position="inside">
+                <block title="BPJS (SPKN)" name="spkn_bpjs">
+                    <setting id="spkn_bpjs_params" help="Batas upah dan tarif JKK. Perbarui setiap ada ketentuan baru.">
+                        <div class="row"><label for="spkn_bpjs_kes_cap" class="col-lg-5"/><field name="spkn_bpjs_kes_cap"/></div>
+                        <div class="row"><label for="spkn_bpjs_jp_cap" class="col-lg-5"/><field name="spkn_bpjs_jp_cap"/></div>
+                        <div class="row"><label for="spkn_bpjs_jkk_rate" class="col-lg-5"/><field name="spkn_bpjs_jkk_rate"/></div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

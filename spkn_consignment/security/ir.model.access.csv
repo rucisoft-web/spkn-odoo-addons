@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_spkn_consignment_sale_user,spkn.consignment.sale user,model_spkn_consignment_sale,spkn_book_title.group_spkn_user,1,1,1,0
+access_spkn_consignment_sale_manager,spkn.consignment.sale manager,model_spkn_consignment_sale,spkn_book_title.group_spkn_manager,1,1,1,1
+access_spkn_consignment_sale_line_user,spkn.consignment.sale.line user,model_spkn_consignment_sale_line,spkn_book_title.group_spkn_user,1,1,1,1

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_spkn_book_title_royalty_user,spkn.book.title.royalty user,model_spkn_book_title_royalty,spkn_book_title.group_spkn_user,1,0,0,0
+access_spkn_book_title_royalty_manager,spkn.book.title.royalty manager,model_spkn_book_title_royalty,spkn_book_title.group_spkn_manager,1,1,1,1
+access_spkn_royalty_statement_user,spkn.royalty.statement user,model_spkn_royalty_statement,spkn_book_title.group_spkn_user,1,0,0,0
+access_spkn_royalty_statement_manager,spkn.royalty.statement manager,model_spkn_royalty_statement,spkn_book_title.group_spkn_manager,1,1,1,1
+access_spkn_royalty_statement_line_user,spkn.royalty.statement.line user,model_spkn_royalty_statement_line,spkn_book_title.group_spkn_user,1,0,0,0
+access_spkn_royalty_statement_line_manager,spkn.royalty.statement.line manager,model_spkn_royalty_statement_line,spkn_book_title.group_spkn_manager,1,1,1,1
+access_spkn_royalty_generate,spkn.royalty.generate,model_spkn_royalty_generate,spkn_book_title.group_spkn_manager,1,1,1,1

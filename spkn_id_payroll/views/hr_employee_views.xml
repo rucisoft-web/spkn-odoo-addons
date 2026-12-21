@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_spkn_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.spkn.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information']" position="after">
+                <page name="spkn_tax_bpjs" string="Pajak &amp; BPJS" groups="hr.group_hr_user">
+                    <group>
+                        <group string="PPh 21">
+                            <field name="spkn_npwp"/>
+                            <field name="spkn_ptkp_status"/>
+                            <field name="spkn_ter_category"/>
+                        </group>
+                        <group string="BPJS">
+                            <field name="spkn_bpjs_kes_enrolled"/>
+                            <field name="spkn_bpjs_kes_number" invisible="not spkn_bpjs_kes_enrolled"/>
+                            <field name="spkn_bpjs_tk_enrolled"/>
+                            <field name="spkn_bpjs_tk_number" invisible="not spkn_bpjs_tk_enrolled"/>
+                            <field name="spkn_bpjs_jp_enrolled" invisible="not spkn_bpjs_tk_enrolled"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

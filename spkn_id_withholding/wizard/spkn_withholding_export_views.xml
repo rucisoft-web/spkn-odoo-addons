@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_withholding_export_view_form" model="ir.ui.view">
+        <field name="name">spkn.withholding.export.form</field>
+        <field name="model">spkn.withholding.export</field>
+        <field name="arch" type="xml">
+            <form>
+                <group invisible="file_data">
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="period_month"/>
+                    <field name="period_year" options="{'enable_formatting': false}"/>
+                    <field name="include_exported"/>
+                    <field name="mark_exported"/>
+                </group>
+                <group invisible="not file_data">
+                    <field name="slip_count"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="file_data" filename="file_name"/>
+                </group>
+                <footer>
+                    <button name="action_export" type="object" string="Buat XML" class="btn-primary" invisible="file_data"/>
+                    <button special="cancel" string="Tutup"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_spkn_withholding_export" model="ir.actions.act_window">
+        <field name="name">Ekspor e-Bupot Unifikasi</field>
+        <field name="res_model">spkn.withholding.export</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_spkn_withholding_export" name="Ekspor e-Bupot (BPPU)" parent="menu_spkn_withholding"
+              action="action_spkn_withholding_export" sequence="30" groups="account.group_account_manager"/>
+</odoo>

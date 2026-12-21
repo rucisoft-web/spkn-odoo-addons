@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.production.form.spkn</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_spkn_proof_approve" type="object" string="Setujui Proof"
+                        class="btn-secondary" groups="spkn_book_title.group_spkn_user"
+                        invisible="spkn_proof_state in ('approved', 'none') or state in ('done', 'cancel')"/>
+                <button name="action_spkn_proof_reject" type="object" string="Proof Revisi"
+                        groups="spkn_book_title.group_spkn_user"
+                        invisible="spkn_proof_state != 'pending' or state in ('done', 'cancel')"/>
+                <button name="action_spkn_proof_reset" type="object" string="Ajukan Proof Ulang"
+                        groups="spkn_book_title.group_spkn_user"
+                        invisible="spkn_proof_state not in ('approved', 'rejected') or state in ('done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="spkn_order_type"/>
+                <field name="spkn_title_id" invisible="not spkn_title_id"/>
+                <field name="spkn_print_number" invisible="not spkn_title_id"/>
+                <field name="spkn_sale_id" invisible="spkn_order_type != 'job'"/>
+                <field name="spkn_partner_id" invisible="spkn_order_type != 'job'"/>
+                <field name="spkn_proof_state" widget="badge"
+                       decoration-success="spkn_proof_state == 'approved'"
+                       decoration-warning="spkn_proof_state == 'pending'"
+                       decoration-danger="spkn_proof_state == 'rejected'"/>
+            </xpath>
+            <xpath expr="//page[@name='miscellaneous']" position="before">
+                <page string="Biaya &amp; Rusak" name="spkn_cost">
+                    <group>
+                        <group string="Bahan">
+                            <field name="spkn_currency_id" invisible="1"/>
+                            <field name="spkn_material_plan_cost"/>
+                            <field name="spkn_material_actual_cost"/>
+                            <field name="spkn_material_variance"
+                                   decoration-danger="spkn_material_variance &gt; 0"/>
+                        </group>
+                        <group string="Rusak">
+                            <field name="spkn_qty_rejected"/>
+                            <field name="spkn_qty_rejected_abnormal"
+                                   decoration-danger="spkn_qty_rejected_abnormal &gt; 0"/>
+                        </group>
+                        <group string="Proof">
+                            <field name="spkn_proof_date"/>
+                            <field name="spkn_proof_user_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_tree_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.production.list.spkn</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="spkn_order_type" optional="show"/>
+                <field name="spkn_print_number" optional="hide"/>
+                <field name="spkn_partner_id" optional="show"/>
+                <field name="spkn_proof_state" optional="show" widget="badge"
+                       decoration-success="spkn_proof_state == 'approved'"
+                       decoration-warning="spkn_proof_state == 'pending'"
+                       decoration-danger="spkn_proof_state == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_search_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.production.search.spkn</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="spkn_title_id"/>
+                <field name="spkn_partner_id"/>
+                <filter name="spkn_job" string="Cetak Pesanan" domain="[('spkn_order_type', '=', 'job')]"/>
+                <filter name="spkn_reprint" string="Cetak Ulang" domain="[('spkn_order_type', '=', 'reprint')]"/>
+                <filter name="spkn_proof_pending" string="Proof Belum Disetujui"
+                        domain="[('spkn_proof_state', 'in', ('pending', 'rejected'))]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_workorder_tree_editable_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.workorder.list.editable.spkn</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_editable_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='duration']" position="after">
+                <field name="spkn_qty_good" optional="show"/>
+                <field name="spkn_qty_rejected" optional="show"/>
+                <field name="spkn_qty_rejected_abnormal" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_spkn_production" name="Perintah Produksi" parent="spkn_book_title.menu_spkn_operation"
+              action="mrp.mrp_production_action" sequence="20"/>
+</odoo>

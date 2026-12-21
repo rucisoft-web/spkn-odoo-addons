@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_royalty_statement_view_list" model="ir.ui.view">
+        <field name="name">spkn.royalty.statement.list</field>
+        <field name="model">spkn.royalty.statement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="bill_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'billed'" decoration-info="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="spkn_royalty_statement_view_form" model="ir.ui.view">
+        <field name="name">spkn.royalty.statement.form</field>
+        <field name="model">spkn.royalty.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Hitung" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Setujui" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_create_bill" type="object" string="Buat Tagihan Royalti" class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_draft" type="object" string="Kembali ke Draf" invisible="state not in ('confirmed', 'cancel')"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state in ('billed', 'cancel')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,billed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount_total"/>
+                            <field name="bill_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="title_id"/>
+                            <field name="qty_sold"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="amount_sales"/>
+                            <field name="amount_basis"/>
+                            <field name="rate_pct"/>
+                            <field name="royalty_amount" sum="Total"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_spkn_royalty_statement" model="ir.actions.act_window">
+        <field name="name">Laporan Royalti</field>
+        <field name="res_model">spkn.royalty.statement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_spkn_royalty" name="Royalti" parent="spkn_book_title.menu_spkn_root" sequence="50"/>
+    <menuitem id="menu_spkn_royalty_statement" name="Laporan Royalti" parent="menu_spkn_royalty"
+              action="action_spkn_royalty_statement" sequence="10"/>
+</odoo>

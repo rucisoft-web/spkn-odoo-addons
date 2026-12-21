@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_book_title_view_form_royalty" model="ir.ui.view">
+        <field name="name">spkn.book.title.form.royalty</field>
+        <field name="model">spkn.book.title</field>
+        <field name="inherit_id" ref="spkn_book_title.spkn_book_title_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='note']" position="before">
+                <page string="Royalti" name="royalty">
+                    <field name="royalty_ids">
+                        <list editable="bottom">
+                            <field name="partner_id"/>
+                            <field name="rate_pct"/>
+                            <field name="basis"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

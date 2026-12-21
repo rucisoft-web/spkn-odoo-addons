@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="structure_spkn_id" model="hr.payroll.structure">
+        <field name="name">Gaji Indonesia (SPKN)</field>
+        <field name="code">ID-SPKN</field>
+        <field name="rule_ids" eval="[(6, 0, [ref('rule_basic'), ref('rule_tunj'), ref('rule_lembur'), ref('rule_tunjlain'), ref('rule_thr'), ref('rule_gross'), ref('rule_upah_bpjs'), ref('rule_bpjskes_c'), ref('rule_jkk_c'), ref('rule_jkm_c'), ref('rule_jht_c'), ref('rule_jp_c'), ref('rule_bpjskes_e'), ref('rule_jht_e'), ref('rule_jp_e'), ref('rule_bruto_pph'), ref('rule_iuran_pensiun'), ref('rule_pph21'), ref('rule_potlain'), ref('rule_net')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_workcenter_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.spkn</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_capacity']" position="after">
+                <field name="spkn_requires_proof"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_routing_workcenter_tree_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.routing.workcenter.list.spkn</field>
+        <field name="model">mrp.routing.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_routing_workcenter_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='workcenter_id']" position="after">
+                <field name="spkn_scrap_pct" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_routing_workcenter_form_view_spkn" model="ir.ui.view">
+        <field name="name">mrp.routing.workcenter.form.spkn</field>
+        <field name="model">mrp.routing.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='workcenter_id']" position="after">
+                <field name="spkn_scrap_pct"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

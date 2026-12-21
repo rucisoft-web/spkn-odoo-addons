@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_shopfloor_workorder_kanban" model="ir.ui.view">
+        <field name="name">mrp.workorder.kanban.spkn.shopfloor</field>
+        <field name="model">mrp.workorder</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban create="0" group_create="0" group_delete="0" group_edit="0"
+                    records_draggable="0" default_group_by="workcenter_id" class="o_kanban_small_column">
+                <field name="state"/>
+                <field name="is_user_working"/>
+                <field name="working_state"/>
+                <field name="spkn_proof_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="production_id" class="fw-bold fs-5"/>
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'ready'"
+                                   decoration-warning="state == 'progress'"
+                                   decoration-muted="state in ('pending', 'waiting')"/>
+                        </div>
+                        <field name="name" class="fs-5"/>
+                        <field name="product_id" class="text-muted"/>
+                        <div>
+                            Target: <field name="qty_remaining"/> <field name="product_uom_id"/>
+                        </div>
+                        <div t-if="record.spkn_proof_state.raw_value in ['pending', 'rejected']" class="text-danger">
+                            Proof belum disetujui
+                        </div>
+                        <div>
+                            Waktu: <field name="duration" widget="mrp_timer"/>
+                        </div>
+                        <div class="mt-2 d-flex gap-2">
+                            <button name="button_start" type="object" class="btn btn-success btn-lg flex-fill"
+                                    invisible="is_user_working or state not in ('ready', 'progress', 'waiting', 'pending')">
+                                Mulai
+                            </button>
+                            <button name="button_pending" type="object" class="btn btn-warning btn-lg flex-fill"
+                                    invisible="not is_user_working">
+                                Jeda
+                            </button>
+                            <button name="%(action_spkn_shopfloor_finish)d" type="action" class="btn btn-primary btn-lg flex-fill"
+                                    invisible="state != 'progress'" context="{'active_id': id}">
+                                Selesai
+                            </button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_spkn_shopfloor" model="ir.actions.act_window">
+        <field name="name">Lantai Produksi</field>
+        <field name="res_model">mrp.workorder</field>
+        <field name="view_mode">kanban,list</field>
+        <field name="view_id" ref="spkn_shopfloor_workorder_kanban"/>
+        <field name="domain">[('state', 'in', ('pending', 'waiting', 'ready', 'progress'))]</field>
+        
+    </record>
+
+    <menuitem id="menu_spkn_shopfloor" name="Lantai Produksi" parent="spkn_book_title.menu_spkn_operation"
+              action="action_spkn_shopfloor" sequence="30"/>
+    <menuitem id="menu_mrp_spkn_shopfloor" name="Lantai Produksi (SPKN)" parent="mrp.menu_mrp_manufacturing"
+              action="action_spkn_shopfloor" sequence="15"/>
+</odoo>

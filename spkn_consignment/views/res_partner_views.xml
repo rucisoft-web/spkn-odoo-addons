@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_spkn_consignment" model="ir.ui.view">
+        <field name="name">res.partner.form.spkn.consignment</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Konsinyasi" name="spkn_consignment" groups="spkn_book_title.group_spkn_user">
+                    <group>
+                        <group>
+                            <field name="spkn_consignment_location_id"/>
+                            <field name="spkn_consignment_fee_pct"/>
+                        </group>
+                        <group>
+                            <button name="action_spkn_create_consignment_location" type="object"
+                                    string="Buat Lokasi Titipan" invisible="spkn_consignment_location_id"/>
+                            <button name="action_spkn_consignment_send" type="object"
+                                    string="Kirim Titipan" class="btn-primary"/>
+                            <button name="action_spkn_consignment_stock" type="object"
+                                    string="Lihat Stok Titipan" invisible="not spkn_consignment_location_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_spkn_consignment_partner" model="ir.actions.act_window">
+        <field name="name">Toko Konsinyasi</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('spkn_consignment_location_id', '!=', False)]</field>
+    </record>
+</odoo>

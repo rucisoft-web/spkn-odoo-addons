@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_spkn_royalty" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.spkn.royalty</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Penerbitan &amp; Cetak" string="Penerbitan &amp; Cetak" name="spkn_royalty"
+                     groups="spkn_book_title.group_spkn_manager">
+                    <block title="Royalti Penulis" name="spkn_royalty_settings">
+                        <setting id="spkn_royalty_account" help="Akun beban dan jurnal untuk tagihan royalti penulis.">
+                            <div class="row"><label for="spkn_royalty_expense_account_id" class="col-lg-4"/>
+                                <field name="spkn_royalty_expense_account_id"/></div>
+                            <div class="row"><label for="spkn_royalty_journal_id" class="col-lg-4"/>
+                                <field name="spkn_royalty_journal_id"/></div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

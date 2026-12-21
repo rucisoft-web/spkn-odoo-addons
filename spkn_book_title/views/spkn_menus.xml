@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_spkn_root" name="Penerbitan &amp; Cetak"
+              web_icon="spkn_book_title,static/description/icon.png"
+              groups="group_spkn_user" sequence="35"/>
+    <menuitem id="menu_spkn_master" name="Data Master" parent="menu_spkn_root" sequence="90"/>
+    <menuitem id="menu_spkn_operation" name="Operasional" parent="menu_spkn_root" sequence="10"/>
+    <menuitem id="menu_spkn_report" name="Laporan" parent="menu_spkn_root" sequence="80"/>
+</odoo>

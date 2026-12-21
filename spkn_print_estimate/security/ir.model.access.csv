@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_spkn_print_estimate_user,spkn.print.estimate user,model_spkn_print_estimate,spkn_book_title.group_spkn_user,1,1,1,0
+access_spkn_print_estimate_manager,spkn.print.estimate manager,model_spkn_print_estimate,spkn_book_title.group_spkn_manager,1,1,1,1
+access_spkn_print_estimate_sale,spkn.print.estimate sale,model_spkn_print_estimate,sales_team.group_sale_salesman,1,1,1,0

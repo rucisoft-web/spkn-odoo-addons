@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tax_form_spkn_wht" model="ir.ui.view">
+        <field name="name">account.tax.form.spkn.wht</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type_tax_use']" position="after">
+                <field name="spkn_wht_type"/>
+                <field name="spkn_tax_object_code" invisible="not spkn_wht_type"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

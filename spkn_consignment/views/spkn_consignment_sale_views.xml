@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="spkn_consignment_sale_view_list" model="ir.ui.view">
+        <field name="name">spkn.consignment.sale.list</field>
+        <field name="model">spkn.consignment.sale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="period_start" optional="show"/>
+                <field name="period_end" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="invoice_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'invoiced'" decoration-info="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="spkn_consignment_sale_view_form" model="ir.ui.view">
+        <field name="name">spkn.consignment.sale.form</field>
+        <field name="model">spkn.consignment.sale</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_stock" type="object" string="Ambil Stok Titipan" invisible="state != 'draft'"/>
+                    <button name="action_confirm" type="object" string="Kurangi Stok" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_create_invoice" type="object" string="Buat Tagihan" class="btn-primary" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,invoiced"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="location_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="period_start" readonly="state != 'draft'"/>
+                            <field name="period_end" readonly="state != 'draft'"/>
+                            <field name="picking_id"/>
+                            <field name="invoice_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="lot_id" optional="show"/>
+                            <field name="qty_on_hand"/>
+                            <field name="quantity"/>
+                            <field name="price_unit"/>
+                            <field name="discount"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="price_subtotal" sum="Total"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_spkn_consignment_sale" model="ir.actions.act_window">
+        <field name="name">Laporan Laku Konsinyasi</field>
+        <field name="res_model">spkn.consignment.sale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_spkn_consignment" name="Konsinyasi" parent="spkn_book_title.menu_spkn_root" sequence="40"/>
+    <menuitem id="menu_spkn_consignment_partner" name="Toko Konsinyasi" parent="menu_spkn_consignment"
+              action="action_spkn_consignment_partner" sequence="10"/>
+    <menuitem id="menu_spkn_consignment_sale" name="Laporan Laku" parent="menu_spkn_consignment"
+              action="action_spkn_consignment_sale" sequence="20"/>
+</odoo>
