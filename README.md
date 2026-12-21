@@ -16,6 +16,7 @@ dependensi, tidak ditulis ulang.
 | `spkn_consignment` | Titip jual: lokasi stok per toko, kirim titipan, laporan laku (mengurangi stok titipan), tagihan bulanan dengan komisi toko | `spkn_book_title`, `stock_account` |
 | `spkn_royalty` | Tarif royalti per judul per penulis, laporan royalti per periode dari faktur dan nota kredit terposting, tagihan royalti ke penulis | `spkn_book_title`, `account` |
 | `spkn_id_withholding` | Pajak PPh 21/23/4(2) standar, bukti potong otomatis dari tagihan pemasok, PPh 23 yang dipotong pelanggan (jurnal + rekonsiliasi), ekspor XML e-Bupot Unifikasi (BPPU) Coretax, rekap setoran | `account`, `l10n_id` |
+| `spkn_demo` | Data contoh SPKN untuk pelatihan dan uji (kertas, mesin, tiga judul, BoM, kalkulasi, perintah produksi, konsinyasi, royalti, PPh, gaji). Memasang bagan akun Indonesia bila perusahaan belum punya transaksi. **Jangan dipasang di database produksi.** | semua modul di atas |
 | `spkn_id_payroll` | Struktur gaji Indonesia: BPJS Kesehatan dan Ketenagakerjaan (dengan batas upah), PPh 21 TER PP 58/2023 dan perhitungan setahun di masa terakhir, THR/lembur/tunjangan lewat input, jurnal gaji dengan analitik per departemen | OCA `payroll`, `payroll_account` |
 
 Modul OCA lain di rancangan (`account_financial_report`, `mis_builder`, `account_reconcile_oca`,

@@ -49,7 +49,7 @@
                             <label for="period_month" string="Masa Pajak"/>
                             <div class="o_row">
                                 <field name="period_month" readonly="state != 'draft'"/> /
-                                <field name="period_year" readonly="state != 'draft'"/>
+                                <field name="period_year" readonly="state != 'draft'" options="{'enable_formatting': false}"/>
                             </div>
                             <field name="tax_id" readonly="state != 'draft'"/>
                             <field name="wht_type" readonly="state != 'draft'"/>

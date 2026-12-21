@@ -39,7 +39,7 @@
                             <field name="author_ids" widget="many2many_tags"/>
                             <field name="publisher_id"/>
                             <field name="edition"/>
-                            <field name="publish_year"/>
+                            <field name="publish_year" options="{'enable_formatting': false}"/>
                             <field name="own_title"/>
                             <field name="customer_id" invisible="own_title"/>
                         </group>
